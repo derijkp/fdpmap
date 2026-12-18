@@ -557,16 +557,16 @@ static void finalize_and_print(std::vector<Query> &Q) {
         std::string Src, Qrc;
         if (!opt.paf && !H.empty()) { Src = revcomp(S); Qrc = std::string(QL.rbegin(), QL.rend()); }
         if (H.empty() && !opt.paf) {
-            out += q.rec.name + "\t4\t*\t0\t0\t*\t*\t0\t0\t" + (S.empty() ? "*" : S) + "\t" + (QL.empty() ? "*" : QL) + "\n";
+            out += q.rec.name + "\t4\t*\t0\t0\t*\t*\t0\t0\t" + (S.empty() ? "*" : S) + "\t" + (QL.empty() ? "*" : QL) + "\tql:i:" + std::to_string(q.m) + "\n";
         }
         for (auto &h : H) {
             char buf[512];
             if (opt.paf) {
                 int fs = h.strand ? q.m - h.qe : h.qs, fe = h.strand ? q.m - h.qs : h.qe;
-                snprintf(buf, sizeof buf, "%s\t%d\t%d\t%d\t%c\t%s\t%lld\t%lld\t%lld\t%d\t%d\t%d\tNM:i:%d\tAS:i:%d\ttp:A:%c\tcg:Z:",
+                snprintf(buf, sizeof buf, "%s\t%d\t%d\t%d\t%c\t%s\t%lld\t%lld\t%lld\t%d\t%d\t%d\tNM:i:%d\tAS:i:%d\ttp:A:%c\tql:i:%d\tcg:Z:",
                          q.rec.name.c_str(), q.m, fs, fe, h.strand ? '-' : '+', refs[h.ri].name.c_str(),
                          (long long)refs[h.ri].s.size(), (long long)h.rs, (long long)h.re, h.nmatch, h.alen, h.mapq,
-                         h.nm, h.score, (h.flag & 256) ? 'S' : 'P');
+                         h.nm, h.score, (h.flag & 256) ? 'S' : 'P', q.m);
                 out += buf; out += h.cigar; out += '\n';
             } else {
                 const std::string &sq = h.strand ? Src : S;
@@ -584,7 +584,7 @@ static void finalize_and_print(std::vector<Query> &Q) {
                 snprintf(buf, sizeof buf, "%s\t%d\t%s\t%lld\t%d\t", q.rec.name.c_str(), h.flag,
                          refs[h.ri].name.c_str(), (long long)h.rs + 1, h.mapq);
                 out += buf; out += cig; out += "\t*\t0\t0\t"; out += seq; out += '\t'; out += qual;
-                snprintf(buf, sizeof buf, "\tNM:i:%d\tAS:i:%d\ttp:A:%c\n", h.nm, h.score, (h.flag & 256) ? 'S' : 'P');
+                snprintf(buf, sizeof buf, "\tNM:i:%d\tAS:i:%d\ttp:A:%c\tql:i:%d\n", h.nm, h.score, (h.flag & 256) ? 'S' : 'P', q.m);
                 out += buf;
             }
         }

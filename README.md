@@ -99,7 +99,7 @@ against a 3.1 Gb genome, both strands: about 6 core-minutes.
 - **MAPQ:** for primary/supplementary hits, MAPQ = 60·(1 − s2/s1). Here s2 is the best
   secondary hit that overlaps it on the query. This is a simple heuristic, not
   calibrated.
-- **Tags:** `AS` (score), `NM` (edit distance), `tp:A:P/S`. PAF has the minimap2-style
+- **Tags:** `AS` (score), `NM` (edit distance), `tp:A:P/S`, `ql:i` (full original query length, also on hard-clipped and unmapped records). PAF has the minimap2-style
   12 columns plus `cg:Z:`.
 
 ## Limitations
